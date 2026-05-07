@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        table{
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+
+        th, td{
+            border: 1px solid #ccc;
+            padding: 12px;
+        }
+
+        th{
+            background: blue;
+            color: white;
+        }
+
+        form{
+            margin-bottom: 30px;
+        }
+
+        input{
+            padding: 10px;
+            width: 200px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .eliminar{
+            background: red;
+            padding: 8px 12px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h1>📋 CRUD Usuarios</h1>
+
+    <!-- FORMULARIO -->
+
+    <form action="/usuarios/agregar" method="POST">
+
+        <input type="text" name="nombre" placeholder="Nombre" required>
+
+        <input type="email" name="correo" placeholder="Correo" required>
+
+        <button type="submit">
+            Agregar
+        </button>
+
+    </form>
+
+    <!-- TABLA -->
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+        </tr>
+
+        <% usuarios.forEach(usuario => { %>
+
+            <tr>
+
+                <td><%= usuario.id %></td>
+
+                <td><%= usuario.nombre %></td>
+
+                <td><%= usuario.correo %></td>
+
+                <td>
+
+                    <a
+                        class="eliminar"
+                        href="/usuarios/eliminar/<%= usuario.id %>"
+                    >
+                        Eliminar
+                    </a>
+
+                </td>
+
+            </tr>
+
+        <% }) %>
+
+    </table>
+
+</body>
+</html>
